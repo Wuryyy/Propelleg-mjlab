@@ -1,0 +1,42 @@
+{
+  "joint": {
+    "tau_s": 0.002317307092626515,
+    "transport_delay_s": 0.005168386628906885,
+    "continuous_nm": 0.8,
+    "peak_nm": 3.0,
+    "peak_seconds": 5.0,
+    "model": "DM-J3507-2EC",
+    "identification_scope": "Loaded-bench effective timing; unit steady torque gain and symmetric negative response assumed."
+  },
+  "rotor": {
+    "kf": 4.207351e-06,
+    "km": 5.567102e-08,
+    "inertia_kg_m2": 1.429644e-05,
+    "tau_up_s": 0.03621694312234777,
+    "tau_down_s": 0.042988715267724104,
+    "omega_max": 1806.535304729027,
+    "voltage_v": 24.0,
+    "supported_throttle_max": 0.6256228988569786,
+    "power_reward_enabled": false,
+    "body_inertia_modified": false,
+    "tau_scope": "source sqrt-force proxy fits, not direct ESC latency ID",
+    "command_delay_s": 0.01,
+    "command_delay_status": "existing pipeline assumption retained; not directly identified by source",
+    "model": "F90 KV1300 / GF7040"
+  },
+  "voltage_v": 24.0,
+  "rotor_spin": [
+    1,
+    -1
+  ],
+  "thrust_axis_sign": 1,
+  "wheel_torque_nm": 1.0,
+  "wheel_speed_rad_s": 52.3598775598,
+  "hip_speed_rad_s": 48.171087355,
+  "wheel_tau_s": 0.004,
+  "wheel_model": "DJI M2006 output shaft",
+  "wheel_tau_status": "4ms assumed, not identified",
+  "wheel_full_torque_rad_s": 43.56341812977847,
+  "wheel_torque_speed_envelope": "1Nm to416rpm; assumed linear motoring envelope to0Nm at500rpm; braking capped1Nm, electrical regeneration not modeled",
+  "wheel_datasheet_source": "https://www.robomaster.com/en-US/products/components/detail/1277"
+}

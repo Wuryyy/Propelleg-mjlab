@@ -1,0 +1,126 @@
+{
+  "version": 4,
+  "default_height_m": 0.12100005473361779,
+  "mass_kg": 2.21494396925566,
+  "wheel_radius_m": 0.03800005473362626,
+  "theoretical_no_load_speed_m_s": 1.9896782131183695,
+  "command_speed_m_s": 1.3927747491828586,
+  "command_rpm": 350.0,
+  "half_track_m": 0.1206500027328719,
+  "wheel_motor_torque_nm": 1.0,
+  "known_full_torque_rpm": 416.0,
+  "limits_rad": {
+    "left_hip_a_joint": [
+      -0.40918753580436323,
+      2.2
+    ],
+    "left_hip_b_joint": [
+      -2.2,
+      2.2
+    ],
+    "right_hip_a_joint": [
+      -0.40918753580436323,
+      2.2
+    ],
+    "right_hip_b_joint": [
+      -2.2,
+      2.2
+    ]
+  },
+  "material_contact_rad": {
+    "rear": -0.40968753580436323
+  },
+  "numerical_guard_rad": 0.0005,
+  "acceleration_m_s2": 1.0,
+  "braking_m_s2": 1.0,
+  "minimum_ramp_time_s": 1.2094676975836034,
+  "translational_only_torque_per_wheel_nm": 0.04155288366012041,
+  "straight_minimum_stop_distance_m": 0.7314060557490913,
+  "reset_banks": {
+    "nominal": {
+      "count": 1,
+      "min_forbidden_ground_clearance_m": 0.012395480217552032
+    },
+    "standing_1": {
+      "count": 256,
+      "min_forbidden_ground_clearance_m": 0.012342620617800365
+    },
+    "standing_2": {
+      "count": 128,
+      "min_forbidden_ground_clearance_m": 0.012342620617800365
+    },
+    "standing_3": {
+      "count": 128,
+      "min_forbidden_ground_clearance_m": 0.01234758370860009
+    },
+    "folded_back_support": {
+      "count": 512,
+      "min_forbidden_ground_clearance_m": 3.0000000000002247e-05
+    },
+    "folded_front_support": {
+      "count": 128,
+      "min_forbidden_ground_clearance_m": 0.012468627334424859
+    }
+  },
+  "scope": "V4 CAD nominal pose validated; legacy recovery banks require separate revalidation",
+  "native_source_sha256": {
+    "left_chassis_front_stop.stl": "7719878279fa1cc820ea67418c1364ce1f33d615d398fd9de46a36acf3a961b1",
+    "left_front_stop.stl": "3c6badbfd9ad617d2b124196fd7ba2bae158c45151521393ad432ea617122271",
+    "right_chassis_front_stop.stl": "a4e220e387aa929d118f9f0a52531e574cea4e33c38854fe6181e1207900d55b",
+    "right_front_stop.stl": "e78ccd016c8263c556096a866fc76cd9fca7f028bd91921a047e2069166cfddb"
+  },
+  "input_geometry_sha256": {
+    "meshes/left_chassis_front_stop.stl": "7719878279fa1cc820ea67418c1364ce1f33d615d398fd9de46a36acf3a961b1",
+    "meshes/left_front_stop.stl": "3c6badbfd9ad617d2b124196fd7ba2bae158c45151521393ad432ea617122271",
+    "meshes/right_chassis_front_stop.stl": "a4e220e387aa929d118f9f0a52531e574cea4e33c38854fe6181e1207900d55b",
+    "meshes/right_front_stop.stl": "e78ccd016c8263c556096a866fc76cd9fca7f028bd91921a047e2069166cfddb",
+    "meshes/left_upper_a_000.stl": "e1d7eba6a88c06f18b5c5e5bf4dea3ac67e84889ce7d10732a6701802dd9b8b0",
+    "meshes/left_upper_b_000.stl": "55e604a4395ad8e43e96889a9e27620b16ef3439e51dd302d3ae96c23cfd15b4",
+    "meshes/right_upper_a_000.stl": "410d8ad85c76edbbf7f77dbe71e61c7557363de64570ea873cba44354f256d32",
+    "meshes/right_upper_b_000.stl": "b7002df85d9c0867802fc5c374a3b7fd485018c6ab3203628445d655aee035b1"
+  },
+  "asset_sha256": {
+    "robot.urdf": "6cd171009f0fe742d973eb7ba43ec743dd746ab89146249dc66b4a83a9eb5c98",
+    "model.xml": "69f188dd3357e23d0be78c3dc73edf8d2a87fb9b412e88de42b512dfdc58c597",
+    "motors.json": "06422a108645b8820526132ec7488111cce79d32ec1fa94d52baafb82b34a350",
+    "geometry.json": "4ca1d191bfa7f1c604147aacfcb1a45a4c9893ff0938d2e4f61305dffc69efc3",
+    "loops.yaml": "3789c819cddde387806e9b17e2b00862150f78ba113fd2429f7f0e75459114d6",
+    "reset_bank.json": "45c1ff543f2575376b94d7739191520d396b012ab3c410e0b7eec1120d7a13df",
+    "support_surfaces.json": "38fc927afde816a1098be298a422cc19e8d1bb635fb23eb36f8c3ef30fcda525",
+    "usd/robot.usdc": "35d195aa12c98e73c59612dc5135c393cd82654d640e4480cfebe72b759eff6d",
+    "usd/plane_stops.usda": "41c1138b9352fe86dc87ab1bd7e9ab6e761b9592951a003c043af0a9dd1f8390"
+  },
+  "v30_nominal_joints": [
+    -0.20357433249628887,
+    0.09758346457272049,
+    -0.17447203391316038,
+    0.01988692483285126,
+    0.0,
+    0.0,
+    -0.20357433249628887,
+    0.09758346457272049,
+    -0.17447203391316038,
+    0.01988692483285126,
+    0.0,
+    0.0
+  ],
+  "v30_front_pitch_deg": 28.143159775073137,
+  "v30_front_height_m": 0.08461522804388232,
+  "folded_level_height_m": 0.09182526940573363,
+  "v40_nominal_joints": [
+    -0.013776340428674594,
+    -0.14776820460749363,
+    -0.3803037140711784,
+    0.27039431165413647,
+    0.0,
+    0.0,
+    -0.013776340428675038,
+    -0.14776820460749307,
+    -0.3803037140711786,
+    0.27039431165413663,
+    0.0,
+    0.0
+  ],
+  "front_stop_enabled": false,
+  "removed_front_stop_upper_rad": 0.0160324282037594
+}

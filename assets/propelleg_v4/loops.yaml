@@ -1,0 +1,66 @@
+# Standard URDF is a tree, so each five-bar closure is external.
+# Isaac uses the listed revolute joint and local frames; MuJoCo uses
+# two separated point constraints to retain rotation about the axis.
+closures:
+  - name: left_five_bar_closure
+    body_a: left_lower_a
+    body_b: left_lower_b
+    type: coaxial_revolute
+    free_relative_dof: rotation_about_axis
+    axis_body_a: [0, 1, 0]
+    axis_body_b: [0, 1, 0]
+    anchor_center_base_zero_m: [0.00928595115, -0.0889, 0.0693813456]
+    isaac_usd_revolute_joint:
+      joint_name: left_five_bar_closure_joint
+      body0: left_lower_a
+      body1: left_lower_b
+      axis: Y
+      local_pos0_m: [0.0934171889, 0.0041, 0.0479398458]
+      local_pos1_m: [-0.0779125035, -0.0084, 0.0703892165]
+      local_rot0_wxyz: [1, 0, 0, 0]
+      local_rot1_wxyz: [1, 0, 0, 0]
+      exclude_from_articulation: true
+      drive: none
+    anchor_half_span_m: 0.004
+    point_constraints:
+      - name: left_axis_negative
+        anchor_body_a_m: [0.0934171889, 0.0001, 0.0479398458]
+        anchor_body_b_m: [-0.0779125035, -0.0124, 0.0703892165]
+        anchor_base_zero_m: [0.00928595115, -0.0929, 0.0693813456]
+        mujoco_element: equality/connect
+      - name: left_axis_positive
+        anchor_body_a_m: [0.0934171889, 0.0081, 0.0479398458]
+        anchor_body_b_m: [-0.0779125035, -0.0044, 0.0703892165]
+        anchor_base_zero_m: [0.00928595115, -0.0849, 0.0693813456]
+        mujoco_element: equality/connect
+  - name: right_five_bar_closure
+    body_a: right_lower_a
+    body_b: right_lower_b
+    type: coaxial_revolute
+    free_relative_dof: rotation_about_axis
+    axis_body_a: [0, 1, 0]
+    axis_body_b: [0, 1, 0]
+    anchor_center_base_zero_m: [0.00928595115, 0.0889, 0.0693813456]
+    isaac_usd_revolute_joint:
+      joint_name: right_five_bar_closure_joint
+      body0: right_lower_a
+      body1: right_lower_b
+      axis: Y
+      local_pos0_m: [0.0934171889, -0.0041, 0.0479398458]
+      local_pos1_m: [-0.0779125035, 0.0084, 0.0703892165]
+      local_rot0_wxyz: [1, 0, 0, 0]
+      local_rot1_wxyz: [1, 0, 0, 0]
+      exclude_from_articulation: true
+      drive: none
+    anchor_half_span_m: 0.004
+    point_constraints:
+      - name: right_axis_negative
+        anchor_body_a_m: [0.0934171889, -0.0081, 0.0479398458]
+        anchor_body_b_m: [-0.0779125035, 0.0044, 0.0703892165]
+        anchor_base_zero_m: [0.00928595115, 0.0849, 0.0693813456]
+        mujoco_element: equality/connect
+      - name: right_axis_positive
+        anchor_body_a_m: [0.0934171889, -0.0001, 0.0479398458]
+        anchor_body_b_m: [-0.0779125035, 0.0124, 0.0703892165]
+        anchor_base_zero_m: [0.00928595115, 0.0929, 0.0693813456]
+        mujoco_element: equality/connect

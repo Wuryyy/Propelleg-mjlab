@@ -1,0 +1,27 @@
+# Local training outputs, checkpoints, and TensorBoard logs (ignored; folder structure kept via .gitkeep)
+runs/*
+!runs/.gitkeep
+logs/
+*.pt
+*.pth
+*.onnx
+*.tmp
+events.out.tfevents.*
+
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

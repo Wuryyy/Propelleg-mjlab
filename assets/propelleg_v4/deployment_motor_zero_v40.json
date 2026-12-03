@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "model_version": "V4.0",
+  "purpose": "Deployment calibration metadata only; does not change simulation coordinates, reset state or control.",
+  "hardware_zero_reference": "V3 assembly front/rear thighs raised to their respective upper stops; retain this reference even though V4 front stops are removed.",
+  "joint_order": [
+    "left_hip_a_joint",
+    "left_hip_b_joint",
+    "right_hip_a_joint",
+    "right_hip_b_joint"
+  ],
+  "model_angle_at_hardware_zero_rad": [
+    -0.40918753580436323,
+    0.0160324282037594,
+    -0.40918753580436323,
+    0.0160324282037594
+  ],
+  "v40_default_model_angle_rad": [
+    -0.013776340428674594,
+    -0.3803037140711784,
+    -0.013776340428675038,
+    -0.3803037140711786
+  ],
+  "v40_default_angle_from_hardware_zero_model_direction_rad": [
+    0.39541119537568864,
+    -0.3963361422749378,
+    0.3954111953756882,
+    -0.39633614227493796
+  ],
+  "encoder_to_model_sign": [
+    null,
+    null,
+    null,
+    null
+  ],
+  "encoder_to_model_sign_status": "Must be calibrated per motor; left/right raw encoder directions are not assumed.",
+  "position_feedback_formula": "q_model = sign * q_encoder_since_zero + model_angle_at_hardware_zero",
+  "position_target_formula": "q_encoder_target = sign * (q_model_target - model_angle_at_hardware_zero)",
+  "velocity_formula": "dq_model = sign * dq_encoder",
+  "units": "rad; encoder quantities must be joint-output-side radians after gear conversion",
+  "zero_source": "closeout/model_v30_before_v40/limit_nominal_reset_bank.json:banks.nominal[0].joints",
+  "default_source": "limit_nominal_reset_bank.json:banks.nominal[0].joints"
+}
