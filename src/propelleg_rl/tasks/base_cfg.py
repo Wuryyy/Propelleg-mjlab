@@ -14,6 +14,8 @@ class PhysicsCfg:
     decimation: int = 2
     solver_position_iterations: int = 64
     solver_velocity_iterations: int = 8
+    hip_armature: float = 5e-4
+    wheel_armature: float = 1e-3
     self_collisions: bool = False
     initial_root_z: float = 0.120
     initial_pitch_range_deg: float = 0.0
@@ -51,7 +53,7 @@ class ObsCfg:
 
 @dataclass
 class CommandCfg:
-    vx_range: tuple[float, float] = (-2.0, 2.0)
+    vx_range: tuple[float, float] = (-1.5, 1.5)
     yaw_range: tuple[float, float] = (-2.0, 2.0)
     height_range: tuple[float, float] = (0.09, 0.15)
     default_height: float = 0.12

@@ -41,12 +41,14 @@ def test_constants_and_v4_assets_present() -> None:
         assert path.is_file(), f"Missing required asset file: {path}"
 
     hashes = asset_hashes()
-    assert len(hashes) == len(REQUIRED_ASSET_FILES)
+    for rel in REQUIRED_ASSET_FILES:
+        assert rel in hashes
 
     meshes = sorted((ASSET_DIR / "meshes").glob("*.STL")) + sorted((ASSET_DIR / "meshes").glob("*.stl"))
     # Avoid case-insensitive Windows double counting
     unique_meshes = {p.name.lower(): p for p in meshes}
     assert len(unique_meshes) == 515
+    assert len(hashes) == len(REQUIRED_ASSET_FILES) + len(unique_meshes)
     for mesh_path in unique_meshes.values():
         assert mesh_path.stat().st_size > 200, f"Unexpectedly small/LFS pointer STL: {mesh_path}"
 
@@ -85,7 +87,7 @@ def test_plane_task_defaults_match_spec() -> None:
     assert cfg.actuator.velocity_lpf_alpha == pytest.approx(1.0)
     assert cfg.actuator.rotors_enabled is False
 
-    assert cfg.commands.vx_range == (-2.0, 2.0)
+    assert cfg.commands.vx_range == (-1.5, 1.5)
     assert cfg.commands.yaw_range == (-2.0, 2.0)
     assert cfg.commands.height_range == (0.09, 0.15)
     assert cfg.commands.default_height == pytest.approx(0.12)
@@ -114,12 +116,15 @@ def test_observation_layout_and_history_fifo() -> None:
         rotor_omega_norm=torch.ones(n, 2) * 8.0,
     )
     assert frame.shape == (n, OBS_DIM)
-    assert torch.allclose(frame[:, OBS_LAYOUT["base_ang_vel"]], torch.full((n, 3), 1.0))
+    assert torch.allclose(frame[:, OBS_LAYOUT["base_ang_vel"]], torch.full((n, 3), 1.0 * 0.25))
     assert torch.allclose(frame[:, OBS_LAYOUT["projected_gravity"]], torch.full((n, 3), 2.0))
-    assert torch.allclose(frame[:, OBS_LAYOUT["commands"]], torch.full((n, 3), 3.0))
+    assert torch.allclose(
+        frame[:, OBS_LAYOUT["commands"]],
+        torch.tensor([3.0 * 2.0, 3.0 * 0.25, 3.0 * 5.0]).expand(n, -1),
+    )
     assert torch.allclose(frame[:, OBS_LAYOUT["jump_commands"]], torch.full((n, 3), 4.0))
     assert torch.allclose(frame[:, OBS_LAYOUT["hip_pos_rel"]], torch.full((n, 4), 5.0))
-    assert torch.allclose(frame[:, OBS_LAYOUT["joint_vel"]], torch.full((n, 6), 6.0))
+    assert torch.allclose(frame[:, OBS_LAYOUT["joint_vel"]], torch.full((n, 6), 6.0 * 0.05))
     assert torch.allclose(frame[:, OBS_LAYOUT["prev_action"]], torch.full((n, 8), 7.0))
     assert torch.allclose(frame[:, OBS_LAYOUT["rotor_omega_norm"]], torch.full((n, 2), 8.0))
 

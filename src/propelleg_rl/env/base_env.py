@@ -74,6 +74,8 @@ class BaseEnv:
             device=str(self.device),
             self_collisions=task.physics.self_collisions,
             rotors_enabled=task.actuator.rotors_enabled,
+            hip_armature=task.physics.hip_armature,
+            wheel_armature=task.physics.wheel_armature,
         )
         self.active_ids = list(self.physics.active_ids)
         if tuple(self.physics.joint_names) != JOINTS:
@@ -211,7 +213,20 @@ class BaseEnv:
             device=self.device,
             dtype=torch.float32,
         )
-        self.physics.set_joint_dynamics(viscous_damping=damping.unsqueeze(0).expand(self.num_envs, -1).contiguous())
+        armature = torch.tensor(
+            [
+                self.task.physics.hip_armature
+                if "hip" in j
+                else (self.task.physics.wheel_armature if "wheel" in j else 0.0)
+                for j in JOINTS
+            ],
+            device=self.device,
+            dtype=torch.float32,
+        )
+        self.physics.set_joint_dynamics(
+            viscous_damping=damping.unsqueeze(0).expand(self.num_envs, -1).contiguous(),
+            armature=armature.unsqueeze(0).expand(self.num_envs, -1).contiguous(),
+        )
 
     def reset(self, *, seed: int | None = None) -> tuple[dict[str, torch.Tensor], dict[str, Any]]:
         if seed is not None:

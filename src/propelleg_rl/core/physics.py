@@ -14,7 +14,7 @@ from mjlab.managers.event_manager import RecomputeLevel
 from mjlab.sim import MujocoCfg, Simulation, SimulationCfg
 from mjlab.utils.lab_api.math import quat_apply, quat_apply_inverse
 
-from ..assets import ACTIVE, ASSET_DIR, JOINTS, joint_speed_limits, load_calibration
+from ..assets import ACTIVE, ASSET_DIR, JOINTS, joint_speed_limits, load_calibration, load_geometry
 
 
 @wp.func
@@ -153,8 +153,10 @@ def configure_v4_model(
     *,
     self_collisions: bool = False,
     wheel_solref: tuple[float, float] = (0.005, 1.0),
+    hip_armature: float = 5e-4,
+    wheel_armature: float = 1e-3,
 ) -> None:
-    """Configure contact cone, wheel contact stiffness, and calibrated joint limits."""
+    """Configure contact cone, wheel contact stiffness, joint dynamics, and calibrated limits."""
     host.opt.cone = mujoco.mjtCone.mjCONE_ELLIPTIC
     robot_geoms = (host.geom_bodyid != 0) & (host.geom_contype != 0)
     if self_collisions:
@@ -170,6 +172,16 @@ def configure_v4_model(
     wheel_geoms = np.isin(host.geom_bodyid, wheel_ids) & collision
     host.geom_solref[wheel_geoms] = wheel_solref
     host.geom_priority[wheel_geoms] = 1
+
+    passive_damping = load_geometry().get("passive_damping", {})
+    for name in JOINTS:
+        dof = int(host.joint(name).dofadr[0])
+        if name in passive_damping:
+            host.dof_damping[dof] = float(passive_damping[name])
+        if "hip" in name:
+            host.dof_armature[dof] = float(hip_armature)
+        elif "wheel" in name:
+            host.dof_armature[dof] = float(wheel_armature)
 
     calibrated_limits = load_calibration().get("limits_rad", {})
     for name, limits in calibrated_limits.items():
@@ -194,9 +206,16 @@ class Physics:
         *,
         self_collisions: bool = False,
         rotors_enabled: bool = False,
+        hip_armature: float = 5e-4,
+        wheel_armature: float = 1e-3,
     ) -> None:
         host = mujoco.MjModel.from_xml_path(str(ASSET_DIR / "model.xml"))
-        configure_v4_model(host, self_collisions=self_collisions)
+        configure_v4_model(
+            host,
+            self_collisions=self_collisions,
+            hip_armature=hip_armature,
+            wheel_armature=wheel_armature,
+        )
 
         self.substeps = round(motor_dt / integrator_dt)
         if self.substeps < 1 or not np.isclose(motor_dt, self.substeps * integrator_dt):

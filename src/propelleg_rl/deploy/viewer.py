@@ -37,19 +37,19 @@ class RolloutViewer:
         self._on_reset = on_reset
 
         if mode == "mujoco":
-            import mujoco.viewer
+            from mujoco import viewer as mj_viewer
 
-            self._viewer = mujoco.viewer.launch_passive(mj_model, self.mj_data)
+            self._viewer = mj_viewer.launch_passive(mj_model, self.mj_data)
             self._viewer.cam.distance = 0.7
         elif mode == "viser":
             import viser
-            from mjviser import ViserMjModel
+            from mjviser import ViserMujocoScene
 
             self._viser_server = viser.ViserServer(host="0.0.0.0", port=port)
-            self._viser_scene = ViserMjModel(self._viser_server, mj_model)
+            self._viser_scene = ViserMujocoScene(self._viser_server, mj_model, num_envs=1)
             with self._viser_server.gui.add_folder("Commands"):
                 vx_slider = self._viser_server.gui.add_slider(
-                    "vx (m/s)", min=-2.0, max=2.0, step=0.05, initial_value=self._vx
+                    "vx (m/s)", min=-1.5, max=1.5, step=0.05, initial_value=self._vx
                 )
                 yaw_slider = self._viser_server.gui.add_slider(
                     "yaw (rad/s)", min=-2.0, max=2.0, step=0.05, initial_value=self._yaw
@@ -102,7 +102,7 @@ class RolloutViewer:
             self._viewer.cam.lookat[:] = self.mj_data.qpos[:3]
             self._viewer.sync()
         elif self.mode == "viser" and self._viser_scene is not None:
-            self._viser_scene.update(self.mj_data)
+            self._viser_scene.update_from_mjdata(self.mj_data)
 
     def close(self) -> None:
         if self.mode == "mujoco" and self._viewer is not None:

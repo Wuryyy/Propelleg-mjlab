@@ -9,7 +9,7 @@ from .base_cfg import BaseTaskCfg
 
 @dataclass
 class PlaneTaskCfg(BaseTaskCfg):
-    """Clean v1 flat-ground task (vx/yaw ±2, height 0.09..0.15 m, no zero-speed mix)."""
+    """Clean v1 flat-ground task (vx ±1.5, yaw ±2, height 0.09..0.15 m, no zero-speed mix)."""
 
     name: str = "plane"
 

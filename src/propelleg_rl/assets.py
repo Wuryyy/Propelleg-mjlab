@@ -130,7 +130,10 @@ def nominal_full_pose() -> list[float]:
     geometry = load_geometry()
     if tuple(geometry["joint_order"]) != JOINTS:
         raise ValueError("geometry.json joint_order does not match V4 JOINTS")
-    return [float(x) for x in geometry["nominal_joints"]]
+    joints = geometry.get("nominal_joints")
+    if joints is None:
+        joints = geometry["v40_update"]["nominal_joints"]
+    return [float(x) for x in joints]
 
 
 def nominal_active_pose() -> list[float]:

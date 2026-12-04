@@ -472,13 +472,7 @@
             <joint name="left_wheel_joint" type="hinge" axis="0 1 0" damping="0.002" limited="false" />
             <inertial pos="-4.2711058618197818e-06 -0.034342106618869613 2.4535642985841169e-06" mass="0.025000000000000001" fullinertia="1.0697292297780878e-05 2.0258092549784722e-05 1.0696794911472509e-05 1.2084687035560193e-09 -4.26479254581224e-10 -6.9417045724047727e-10" />
             <geom name="left_wheel_v40_visual" type="mesh" mesh="left_wheel_v40_visual_mesh" group="2" contype="0" conaffinity="0" density="0" rgba=".25 .45 .5 1" />
-            <geom name="left_wheel_v40_collision_0" type="mesh" mesh="left_wheel_v40_collision_0_mesh" group="3" contype="2" conaffinity="1" density="0" rgba=".25 .45 .5 1" />
-            <geom name="left_wheel_v40_collision_1" type="mesh" mesh="left_wheel_v40_collision_1_mesh" group="3" contype="2" conaffinity="1" density="0" rgba=".25 .45 .5 1" />
-            <geom name="left_wheel_v40_collision_2" type="mesh" mesh="left_wheel_v40_collision_2_mesh" group="3" contype="2" conaffinity="1" density="0" rgba=".25 .45 .5 1" />
-            <geom name="left_wheel_v40_collision_3" type="mesh" mesh="left_wheel_v40_collision_3_mesh" group="3" contype="2" conaffinity="1" density="0" rgba=".25 .45 .5 1" />
-            <geom name="left_wheel_v40_collision_4" type="mesh" mesh="left_wheel_v40_collision_4_mesh" group="3" contype="2" conaffinity="1" density="0" rgba=".25 .45 .5 1" />
-            <geom name="left_wheel_v40_collision_5" type="mesh" mesh="left_wheel_v40_collision_5_mesh" group="3" contype="2" conaffinity="1" density="0" rgba=".25 .45 .5 1" />
-            <geom name="left_wheel_v40_collision_6" type="mesh" mesh="left_wheel_v40_collision_6_mesh" group="3" contype="2" conaffinity="1" density="0" rgba=".25 .45 .5 1" />
+            <geom name="left_wheel_collision" type="cylinder" pos="0 -0.03450 0" quat="0.70710678 0.70710678 0 0" size="0.038 0.00782" group="3" contype="2" conaffinity="1" density="0" rgba=".25 .45 .5 1" />
           </body>
           <inertial pos="-0.0809702544 -0.00681947054 0.0713554871" mass="0.17543974947299831" fullinertia="0.00010339605905973132 0.00014152225293238678 0.00012256142710729396 7.2061330177297199e-06 5.3426946095482129e-05 -5.3091635179914322e-06" />
           <geom name="left_lower_b_mesh_000_visual" type="mesh" mesh="left_lower_b_mesh_000" group="2" contype="0" conaffinity="0" rgba=".32 .34 .38 1" />
@@ -591,13 +585,7 @@
             <joint name="right_wheel_joint" type="hinge" axis="0 1 0" damping="0.002" limited="false" />
             <inertial pos="-4.2711025116981847e-06 0.034342106618869599 2.4535701304848763e-06" mass="0.025000000000000001" fullinertia="1.0697292315113693e-05 2.0258092549784715e-05 1.0696794894139686e-05 -1.2084313181142398e-09 -4.2646914681192822e-10 6.942355368336355e-10" />
             <geom name="right_wheel_v40_visual" type="mesh" mesh="right_wheel_v40_visual_mesh" group="2" contype="0" conaffinity="0" density="0" rgba=".25 .45 .5 1" />
-            <geom name="right_wheel_v40_collision_0" type="mesh" mesh="right_wheel_v40_collision_0_mesh" group="3" contype="2" conaffinity="1" density="0" rgba=".25 .45 .5 1" />
-            <geom name="right_wheel_v40_collision_1" type="mesh" mesh="right_wheel_v40_collision_1_mesh" group="3" contype="2" conaffinity="1" density="0" rgba=".25 .45 .5 1" />
-            <geom name="right_wheel_v40_collision_2" type="mesh" mesh="right_wheel_v40_collision_2_mesh" group="3" contype="2" conaffinity="1" density="0" rgba=".25 .45 .5 1" />
-            <geom name="right_wheel_v40_collision_3" type="mesh" mesh="right_wheel_v40_collision_3_mesh" group="3" contype="2" conaffinity="1" density="0" rgba=".25 .45 .5 1" />
-            <geom name="right_wheel_v40_collision_4" type="mesh" mesh="right_wheel_v40_collision_4_mesh" group="3" contype="2" conaffinity="1" density="0" rgba=".25 .45 .5 1" />
-            <geom name="right_wheel_v40_collision_5" type="mesh" mesh="right_wheel_v40_collision_5_mesh" group="3" contype="2" conaffinity="1" density="0" rgba=".25 .45 .5 1" />
-            <geom name="right_wheel_v40_collision_6" type="mesh" mesh="right_wheel_v40_collision_6_mesh" group="3" contype="2" conaffinity="1" density="0" rgba=".25 .45 .5 1" />
+            <geom name="right_wheel_collision" type="cylinder" pos="0 0.03450 0" quat="0.70710678 0.70710678 0 0" size="0.038 0.00782" group="3" contype="2" conaffinity="1" density="0" rgba=".25 .45 .5 1" />
           </body>
           <inertial pos="-0.0809702544 0.00681947054 0.0713554871" mass="0.17543974837772616" fullinertia="0.00010339606237063865 0.00014152225204886189 0.00012256142963915006 -7.2061329727417579e-06 5.3426945761937156e-05 5.3091634848462698e-06" />
           <geom name="right_lower_b_mesh_000_visual" type="mesh" mesh="right_lower_b_mesh_000" group="2" contype="0" conaffinity="0" rgba=".32 .34 .38 1" />

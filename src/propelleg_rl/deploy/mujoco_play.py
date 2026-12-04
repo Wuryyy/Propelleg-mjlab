@@ -12,7 +12,7 @@ import numpy as np
 import onnxruntime as ort
 import torch
 
-from ..assets import ACTIVE_IDS, ASSET_DIR, HIPS, JOINTS, SIGN, UPRIGHT_BASE_QUAT_WXYZ, load_geometry, load_loops, load_motors
+from ..assets import ACTIVE_IDS, ASSET_DIR, HIPS, JOINTS, SIGN, UPRIGHT_BASE_QUAT_WXYZ, load_geometry, load_loops, load_motors, nominal_full_pose
 from ..core.actuators import PropellegActuators
 from ..core.kinematics import encoder_velocity, five_bar_closure_error
 from ..core.observations import build_obs_frame, push_history
@@ -39,7 +39,12 @@ def run_mujoco_onnx(
     obs_cfg = task["obs"]
 
     host = mujoco.MjModel.from_xml_path(str(ASSET_DIR / "model.xml"))
-    configure_v4_model(host, self_collisions=bool(phy["self_collisions"]))
+    configure_v4_model(
+        host,
+        self_collisions=bool(phy["self_collisions"]),
+        hip_armature=float(phy.get("hip_armature", 5e-4)),
+        wheel_armature=float(phy.get("wheel_armature", 1e-3)),
+    )
     host.opt.timestep = float(phy["integrator_dt"])
     data = mujoco.MjData(host)
 
@@ -81,7 +86,7 @@ def run_mujoco_onnx(
         rotors_enabled=bool(act_cfg["rotors_enabled"]),
         motors_cfg=motors,
     )
-    nominal_full = np.array(geometry["nominal_joints"], dtype=np.float64)
+    nominal_full = np.array(nominal_full_pose(), dtype=np.float64)
     default_q = torch.tensor(nominal_full[active_ids], dtype=torch.float32).unsqueeze(0)
 
     def reset_sim() -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:

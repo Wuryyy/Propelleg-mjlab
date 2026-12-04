@@ -187,7 +187,7 @@ def train(
                 print(
                     f"[{iteration:05d}] rew={record['reward_per_step']:.4f} "
                     f"term={record['terminations']} tout={record['timeouts']} "
-                    f"sps={sps:.0f} vf={losses.get('value_function', 0.0):.4f}",
+                    f"sps={sps:.0f} vf={losses.get('value', losses.get('value_function', 0.0)):.4f}",
                     flush=True,
                 )
                 if iteration % tr.save_interval == 0 or iteration + 1 == tr.max_iterations or stop:

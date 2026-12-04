@@ -35,15 +35,19 @@ class TerminationTracker:
         extra_reasons: dict[str, torch.Tensor] | None = None,
     ) -> tuple[torch.Tensor, dict[str, torch.Tensor]]:
         """Update timers and return `(failure_mask, per_reason_masks)`."""
-        self.tilt_age = torch.where(
-            upright < self.cfg.tilt_upright_threshold,
-            self.tilt_age + dt,
-            torch.zeros_like(self.tilt_age),
+        self.tilt_age.copy_(
+            torch.where(
+                upright < self.cfg.tilt_upright_threshold,
+                self.tilt_age + dt,
+                torch.zeros_like(self.tilt_age),
+            )
         )
-        self.selected_contact_age = torch.where(
-            selected_contact_max > self.cfg.selected_contact_threshold,
-            self.selected_contact_age + dt,
-            torch.zeros_like(self.selected_contact_age),
+        self.selected_contact_age.copy_(
+            torch.where(
+                selected_contact_max > self.cfg.selected_contact_threshold,
+                self.selected_contact_age + dt,
+                torch.zeros_like(self.selected_contact_age),
+            )
         )
 
         finite = torch.isfinite(root_pose_w).all(dim=-1) & torch.isfinite(joint_vel).all(dim=-1)
