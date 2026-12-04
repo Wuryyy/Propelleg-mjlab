@@ -1,4 +1,4 @@
-"""V4 post-clip weighted tracking, orientation, and regularization rewards."""
+"""V4 direct-weighted (`raw * weight`) tracking, orientation, and regularization rewards."""
 
 from __future__ import annotations
 
@@ -6,9 +6,6 @@ import torch
 
 from ..assets import HIPS
 from ..tasks.base_cfg import RewardCfg
-
-POST_CLIP_TRACKING_POSITIVE = ("tracking_lin_vel", "tracking_ang_vel", "base_height")
-POST_CLIP_TRACKING_NEGATIVE = ("tracking_lin_vel_enhance",)
 
 
 def compute_reward_rates(
@@ -31,7 +28,7 @@ def compute_reward_rates(
     hip_limits: torch.Tensor,
     extra_rates: dict[str, torch.Tensor] | None = None,
 ) -> tuple[dict[str, torch.Tensor], dict[str, torch.Tensor]]:
-    """Compute raw and clipped-weighted reward rates (per second)."""
+    """Compute raw and direct-weighted (`raw * weight`) reward rates (per second)."""
     ev = (commands[:, 0] - velocity_b[:, 0]).square()
     ew = (commands[:, 1] - angular_b[:, 2]).square()
 
@@ -40,13 +37,15 @@ def compute_reward_rates(
 
     raw: dict[str, torch.Tensor] = {
         "tracking_lin_vel": torch.exp(-ev / (cfg.linear_tracking_sigma ** 2)),
+        "tracking_lin_vel_sharp": torch.exp(-ev / (cfg.linear_tracking_sharp_sigma ** 2)),
         "tracking_lin_vel_enhance": torch.exp(-ev / cfg.linear_tracking_enhance_denominator) - 1.0,
         "tracking_ang_vel": torch.exp(-ew / (cfg.angular_tracking_sigma ** 2)),
         "base_height": torch.exp(-(height - commands[:, 2]).square() / cfg.base_height_sigma_sq),
         "nominal_state": (leg_angle[:, 0] - leg_angle[:, 1]).square(),
-        "lin_vel_z": velocity_b[:, 2].square(),
-        "ang_vel_xy": angular_b[:, :2].square().sum(dim=-1),
-        "orientation": gravity_b[:, :2].square().sum(dim=-1),
+        "lin_vel_z": velocity_b[:, 2].square().clamp_max(cfg.lin_vel_z_clip),
+        "ang_vel_xy": angular_b[:, :2].square().sum(dim=-1).clamp_max(cfg.ang_vel_xy_clip),
+        # Continuous monotonic tilt angle in radians [0, pi], upright -> inverted.
+        "orientation": torch.atan2(torch.linalg.vector_norm(gravity_b[:, :2], dim=-1), -gravity_b[:, 2]),
         "dof_vel": hip_qd.square().sum(dim=-1),
         "dof_acc": joint_qdd.square().sum(dim=-1),
         "torques": applied_effort.square().sum(dim=-1),
@@ -68,14 +67,6 @@ def compute_reward_rates(
         weight = cfg.scales.get(name, 0.0)
         if not weight:
             continue
-        if name in POST_CLIP_TRACKING_POSITIVE:
-            rates[name] = value.clamp(0.0, 1.0) * weight
-        elif name in POST_CLIP_TRACKING_NEGATIVE:
-            rates[name] = value.clamp(-1.0, 0.0) * weight
-        else:
-            rate = (value * weight).clamp(-1.0, 1.0)
-            if name == "orientation":
-                rate = rate * cfg.orientation_post_clip_weight
-            rates[name] = rate
+        rates[name] = value * weight
 
     return raw, rates
