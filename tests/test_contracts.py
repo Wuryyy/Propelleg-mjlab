@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -207,17 +208,18 @@ def test_actuator_hooks_and_wheel_envelope() -> None:
     assert 0.0 < effort[1, 2] < 0.5
 
 
-def test_post_clip_reward_scaling() -> None:
+def test_direct_weighted_rewards() -> None:
     torch = pytest.importorskip("torch")
     from propelleg_rl.env.rewards import compute_reward_rates
 
     cfg = get_task_cfg("plane").rewards
-    n = 2
-    commands = torch.tensor([[1.0, 0.0, 0.12], [1.0, 0.0, 0.12]])
-    velocity_b = torch.tensor([[1.0, 0.0, 0.0], [-2.0, 0.0, 0.0]])
-    angular_b = torch.zeros(n, 3)
+    n = 3
+    commands = torch.tensor([[1.0, 0.0, 0.12], [1.0, 0.0, 0.12], [1.0, 0.0, 0.12]])
+    velocity_b = torch.tensor([[1.0, 0.0, 0.0], [0.9, 0.0, 5.0], [-2.0, 0.0, 0.0]])
+    angular_b = torch.tensor([[0.0, 0.0, 0.0], [10.0, 0.0, 0.0], [0.0, 0.0, 0.0]])
     height = torch.full((n,), 0.12)
-    gravity_b = torch.tensor([[0.0, 0.0, -1.0], [1.0, 0.0, 0.0]])
+    # upright (0 rad), 90 deg tilt (pi/2 rad), inverted (pi rad)
+    gravity_b = torch.tensor([[0.0, 0.0, -1.0], [1.0, 0.0, 0.0], [0.0, 0.0, 1.0]])
     leg_angle = torch.zeros(n, 2)
     hip_q = torch.zeros(n, 4)
     hip_qd = torch.zeros(n, 4)
@@ -245,11 +247,22 @@ def test_post_clip_reward_scaling() -> None:
         penalized_contact_forces=forces,
         hip_limits=limits,
     )
+    # Exact tracking gets full linear weight without +/-1 clipping
     assert rates["tracking_lin_vel"][0] == pytest.approx(cfg.scales["tracking_lin_vel"])
+    assert rates["tracking_lin_vel_sharp"][0] == pytest.approx(cfg.scales["tracking_lin_vel_sharp"])
     assert rates["tracking_lin_vel_enhance"][0] == pytest.approx(0.0)
-    assert rates["tracking_lin_vel_enhance"][1] < 0.0
-    # Extreme tilt gets clipped to -1.0 before * 1.5
-    assert rates["orientation"][1] == pytest.approx(-1.5)
+    # Small 0.1 m/s error drops sharp kernel much more than wide kernel
+    assert rates["tracking_lin_vel_sharp"][1] / cfg.scales["tracking_lin_vel_sharp"] < (
+        rates["tracking_lin_vel"][1] / cfg.scales["tracking_lin_vel"]
+    )
+    assert rates["tracking_lin_vel_enhance"][2] < 0.0
+    # Radian tilt penalty is continuous and strictly monotonic from 0 -> pi/2 -> pi
+    assert rates["orientation"][0] == pytest.approx(0.0)
+    assert rates["orientation"][1] == pytest.approx(cfg.scales["orientation"] * (math.pi / 2.0), rel=1e-5)
+    assert rates["orientation"][2] == pytest.approx(cfg.scales["orientation"] * math.pi, rel=1e-5)
+    # Local raw caps bound extreme vertical and roll/pitch velocity spikes
+    assert rates["lin_vel_z"][1] == pytest.approx(cfg.lin_vel_z_clip * cfg.scales["lin_vel_z"])
+    assert rates["ang_vel_xy"][1] == pytest.approx(cfg.ang_vel_xy_clip * cfg.scales["ang_vel_xy"])
 
 
 def test_onnx_export_parity(tmp_path: Path) -> None:

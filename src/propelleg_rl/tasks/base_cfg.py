@@ -86,27 +86,30 @@ class RandomizationCfg:
 @dataclass
 class RewardCfg:
     linear_tracking_sigma: float = 0.5
+    linear_tracking_sharp_sigma: float = 0.14
     linear_tracking_enhance_denominator: float = 2.5
     angular_tracking_sigma: float = 0.5
     base_height_sigma_sq: float = 0.001
-    orientation_post_clip_weight: float = 1.5
+    lin_vel_z_clip: float = 2.0
+    ang_vel_xy_clip: float = 20.0
     penalized_contact_threshold: float = 0.1
     scales: dict[str, float] = field(
         default_factory=lambda: {
-            "tracking_lin_vel": 2.0,
-            "tracking_lin_vel_enhance": 2.0,
-            "tracking_ang_vel": 1.5,
-            "base_height": 2.0,
-            "nominal_state": -10.0,
+            "tracking_lin_vel": 1.0,
+            "tracking_lin_vel_sharp": 1.0,
+            "tracking_lin_vel_enhance": 1.0,
+            "tracking_ang_vel": 1.0,
+            "base_height": 1.0,
+            "nominal_state": -3.0,
             "lin_vel_z": -1.0,
             "ang_vel_xy": -0.07,
-            "orientation": -30.0,
+            "orientation": -4.0,
             "dof_vel": -5e-5,
             "dof_acc": -2.7e-7,
             "torques": -1e-4,
-            "action_rate": -0.16,
-            "action_smooth": -0.15,
-            "collision": -1.0,
+            "action_rate": -0.04,
+            "action_smooth": -0.04,
+            "collision": -0.5,
             "dof_pos_limits": -1.0,
         }
     )

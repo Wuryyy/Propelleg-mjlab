@@ -22,7 +22,7 @@
    - 32×5 观测拼接、缩放与历史滑动队列
    - `SafeRunningNormalizer` 对零方差通道（`[9:12]`, `[30:32]`）保持 `std=1.0`
    - `PropellegActuators` 3 个预留钩子（`enable_sysid_model`, `velocity_lpf_alpha`, `rotors_enabled`）与 M2006 外特性
-   - 后裁剪加权奖励公式精度
+   - 直乘权重奖励公式精度与局部防爆限幅
    - `ExportPolicy` ONNX 导出与 PyTorch/ORT 误差 `< 1e-5`
 
 ---

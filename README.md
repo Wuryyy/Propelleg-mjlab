@@ -19,7 +19,7 @@ propelleg_mjlab/
 │   │   └── randomization.py     # 质量/惯量/CoM/摩擦/弹性(0..0.5)/增益/延迟(0..10 ms)/推扰
 │   ├── state_machines/          # 模块化任务状态机钩子（后续接 jump / airborne / fly / single_wheel）
 │   ├── tasks/                   # 任务配置（plane_cfg.py 等）
-│   ├── env/                     # 向量化 BaseEnv、指令采样、后裁剪加权奖励、终止条件
+│   ├── env/                     # 向量化 BaseEnv、指令采样、直乘权重奖励（局部防爆限幅）、终止条件
 │   ├── algo/                    # SafeRunningNormalizer、非对称 VelocityPPO、训练 Runner
 │   ├── deploy/                  # ONNX 烘焙导出、Viser/MuJoCo 可视化、独立 CPU MuJoCo 回放
 │   └── cli.py                   # 统一入口: propelleg-rl / python -m propelleg_rl
